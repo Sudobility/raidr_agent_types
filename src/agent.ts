@@ -142,6 +142,53 @@ export interface CandidateSite {
   searchHits?: SearchHit[];
 }
 
+// =============================================================================
+// Routing (the agent backend's POST /route, backed by raidr_api POST /route)
+// =============================================================================
+
+/** Body of the agent backend's `POST /route`: the user's request in their words. */
+export interface AgentRouteRequest {
+  request: string;
+  /** Optional domain/brand hints parsed from the request. */
+  originHints?: string[];
+}
+
+/** Why a routed tool is in the bundle. */
+export type RoutedToolReason = 'ranked' | 'dependency';
+
+/** One tool in a routed server bundle. */
+export interface RoutedTool {
+  /** `McpTool.name`. */
+  name: string;
+  description: string;
+  reason: RoutedToolReason;
+  /** Relevance score; absent for a pulled dependency. */
+  score?: number;
+}
+
+/** One server in the routed bundle, with whether the user can already use it. */
+export interface RoutedServer {
+  apiHost: string;
+  title: string;
+  description: string;
+  labels: string[];
+  authStyle: SiteAuthStyle;
+  /** Whether the caller's credentials already satisfy this server's auth. */
+  satisfied: boolean;
+  /** Where to sign in when `satisfied` is false. */
+  loginDomain?: string;
+  /** How to obtain the credential, in plain words. */
+  authHint?: string;
+  /** Ranked tools plus any pulled dependencies, most relevant first. */
+  tools: RoutedTool[];
+}
+
+/** Response of the agent backend's `POST /route`: the ranked bundle, best server first. */
+export interface AgentRouteResult {
+  request: string;
+  servers: RoutedServer[];
+}
+
 /**
  * The `plan-search` step's decision: search the web first for this request.
  * A request naming a specific thing (an artist's concert tickets, a product

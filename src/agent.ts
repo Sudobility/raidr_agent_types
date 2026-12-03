@@ -1,6 +1,6 @@
 /**
- * The raidr agent flow: a request → its intent → candidate sites (raidr MCP
- * servers labeled for that intent) → a run that calls the chosen sites and
+ * The raidr agent flow: a request → its intent → candidate sites (raidr API
+ * manifests labeled for that intent) → a run that calls the chosen sites and
  * streams results back.
  *
  * The run streams through the Vercel AI SDK's UI message stream. The custom
@@ -8,7 +8,7 @@
  * them as `UIMessage<never, RaidrAgentDataParts>`.
  */
 
-import type { McpManifest } from '@sudobility/raidr_types';
+import type { ApiManifest } from '@sudobility/raidr_types';
 
 /** The shape of an answer; picks the result view. */
 export type ResultKind =
@@ -114,10 +114,27 @@ export interface AgentIntent {
   language?: string;
 }
 
-/** How a site's signed-in token travels (raidr's `McpAuth.style`). */
+/** How a site's signed-in token travels (raidr's `ApiManifestAuth.style`). */
 export type SiteAuthStyle = 'none' | 'bearer' | 'header' | 'cookie' | 'query';
 
-/** One site the user can pick: a raidr MCP server. */
+/**
+ * A catalog API that needs the user's own API key (`credentialType: 'api_key'`).
+ * The agent backend lists these so the app's settings can offer a key field
+ * per provider dynamically — no hard-coded provider list. All fields come from
+ * the published manifest the indexer built from the API's documentation.
+ */
+export interface KeyProvider {
+  apiHost: string;
+  title: string;
+  /** One line on what the API returns, from the manifest. */
+  description?: string;
+  /** How the key travels upstream. */
+  authStyle: SiteAuthStyle;
+  /** Where the user obtains the key (the provider's doc/signup page), if known. */
+  keyUrl?: string;
+}
+
+/** One site the user can pick: a raidr API manifest. */
 export interface CandidateSite {
   apiHost: string;
   title: string;
@@ -158,7 +175,7 @@ export type RoutedToolReason = 'ranked' | 'dependency';
 
 /** One tool in a routed server bundle. */
 export interface RoutedTool {
-  /** `McpTool.name`. */
+  /** `ApiManifestTool.name`. */
   name: string;
   description: string;
   reason: RoutedToolReason;
@@ -412,7 +429,7 @@ export interface ResultSource {
 
 /** Everything the agent needs about one site: `GET /sites/:apiHost/context`. */
 export interface SiteContext {
-  manifest: McpManifest;
+  manifest: ApiManifest;
   /** Tool name → its endpoint's auth; tools without an API-doc match are absent. */
   toolAuth: Record<string, ToolAuth>;
   /** Page routes of the site's origins (capped). */

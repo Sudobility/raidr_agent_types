@@ -168,6 +168,33 @@ export interface AgentRouteRequest {
   request: string;
   /** Optional domain/brand hints parsed from the request. */
   originHints?: string[];
+  /**
+   * The catalog label slugs the `/intent` step resolved (e.g.
+   * `["concerts","tickets"]`). Sent so raidr_api adds a label recall arm and
+   * ranking signal, surfacing category-right hosts however the request is worded.
+   */
+  labels?: string[];
+  /**
+   * ISO-3166 alpha-2 of the user's region (e.g. `US`). Routed sites that serve
+   * only other markets are dropped — the same service-area gate `/intent` applies.
+   */
+  country?: string;
+  /**
+   * BCP-47 primary language subtag of the request (e.g. `en`). A soft signal:
+   * a site that is not language-flexible and serves no matching language is
+   * down-ranked, never cut (region is the hard gate).
+   */
+  language?: string;
+  /**
+   * Hosts the client already knows are the best-known providers for this
+   * request — the apiHosts of `/intent`'s own candidates (e.g. `lu.ma`,
+   * `eventbrite.com`). `/intent` resolves these via the model's `plan-search`
+   * + `knownSites`, but the Sites screen feeds off `/route`; sending them here
+   * force-recalls them into the routed bundle with their real tools and auth
+   * and floats them to the top, so a model-named canonical provider actually
+   * reaches Prepare/Run instead of being dropped by vector distance.
+   */
+  knownHosts?: string[];
 }
 
 /** Why a routed tool is in the bundle. */

@@ -1,6 +1,6 @@
 {
   "name": "@sudobility/raidr_agent_types",
-  "version": "0.0.35",
+  "version": "0.0.36",
   "description": "TypeScript types for the RaidrAgent API",
   "type": "module",
   "main": "./dist/index.js",

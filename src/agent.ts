@@ -394,6 +394,12 @@ export interface PrepareRequest {
   request: string;
   intent: AgentIntent;
   sites: string[];
+  /**
+   * The next-best candidates, in order. When fewer than three of `sites` can
+   * serve the request the server prepares these too and adds the ones that
+   * can to the answer.
+   */
+  alternates?: string[];
   location?: GeoLocation;
 }
 

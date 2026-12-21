@@ -7,7 +7,7 @@
       "devDependencies": {
         "@eslint/js": "~9.39.5",
         "@sudobility/raidr_types": "^0.1.34",
-        "@sudobility/types": "^1.11.2",
+        "@sudobility/types": "^1.11.3",
         "@typescript-eslint/eslint-plugin": "~8.72.0",
         "@typescript-eslint/parser": "~8.72.0",
         "eslint": "~9.39.5",
@@ -21,7 +21,7 @@
       },
       "peerDependencies": {
         "@sudobility/raidr_types": "^0.1.34",
-        "@sudobility/types": "^1.11.2",
+        "@sudobility/types": "^1.11.3",
       },
     },
   },
@@ -98,7 +98,7 @@
 
     "@sudobility/raidr_types": ["@sudobility/raidr_types@0.1.34", "https://npm.pkg.github.com/download/@sudobility/raidr_types/0.1.34/14a8ba70b4a15a16c22ea52fe1b035ba989e6310", { "peerDependencies": { "@sudobility/types": "^1.11.2", "zod": "^4.0.0" } }, "sha512-mej6QGWj5dApH4PuceMx+pOJbCqc4kYFek30D8DmtDSqcvSsPip8BdIKMz4zDLl3TII7HaTO9UTWJS7F8S4gSA=="],
 
-    "@sudobility/types": ["@sudobility/types@1.11.2", "https://npm.pkg.github.com/download/@sudobility/types/1.11.2/d6d0b1809eaca31ef737646032cc431111b58a49", {}, "sha512-gg+bPtcOGNETDt9oNdjcn7R22EfFWmRxMOhj0ADwulBJ9tJ4NaMaXkrTtkWF+figSDZqmD9a9kodgOHseq8gsQ=="],
+    "@sudobility/types": ["@sudobility/types@1.11.3", "https://npm.pkg.github.com/download/@sudobility/types/1.11.3/b7f1501bb89ffdc505bf3114e8d65b55bf8bcee8", {}, "sha512-XswVTxAzl/44OKF45ZB6HN8gEDDsxSlHIjl0feed2JhKRrDtpToHApONa81D2g3s9y5rCyR8LVCjXI3HuBeGRQ=="],
 
     "@types/chai": ["@types/chai@5.2.3", "", { "dependencies": { "@types/deep-eql": "*", "assertion-error": "^2.0.1" } }, "sha512-Mw558oeA9fFbv65/y4mHtXDs9bPnFMZAL/jxdPFUpOHHIXX91mcgEHbS5Lahr+pwZFR8A7GQleRWeI6cGFC2UA=="],
 

@@ -132,10 +132,18 @@ export interface KeyProvider {
   authStyle: SiteAuthStyle;
   /** Where the user obtains the key (the provider's doc/signup page), if known. */
   keyUrl?: string;
+  /** Present for reviewed providers with a free plan. */
+  freePlan?: boolean;
+  pricingUrl?: string;
+  categories?: string[];
 }
 
-/** One site the user can pick: a raidr API manifest. */
+/** The server chooses the adapter. Older responses default to site_api. */
+export type IntentMethod = 'site_api' | 'site_mcp' | 'free_api';
+
+/** One source the user can pick, described by a raidr API manifest. */
 export interface CandidateSite {
+  executionMethod?: IntentMethod;
   apiHost: string;
   title: string;
   description: string;
@@ -165,6 +173,11 @@ export interface CandidateSite {
 
 /** Body of the agent backend's `POST /route`: the user's request in their words. */
 export interface AgentRouteRequest {
+  /** Structured intent and destination returned by /intent. */
+  intent?: AgentIntent;
+  targetCountry?: string;
+  /** Reviewed provider host names only. Credentials are supplied at execution. */
+  connectedProviders?: string[];
   request: string;
   /** Optional domain/brand hints parsed from the request. */
   originHints?: string[];
@@ -212,6 +225,7 @@ export interface RoutedTool {
 
 /** One server in the routed bundle, with whether the user can already use it. */
 export interface RoutedServer {
+  executionMethod?: IntentMethod;
   apiHost: string;
   title: string;
   description: string;
@@ -275,6 +289,8 @@ export interface SearchSummary {
 
 /** Body of `POST /intent`. */
 export interface IntentRequest {
+  /** Reviewed provider host names only. Credentials are supplied at execution. */
+  connectedProviders?: string[];
   request: string;
   /** ISO 3166-1 alpha-2 of the device's region, e.g. `US`. Ranks sites. */
   country?: string;
@@ -288,6 +304,8 @@ export interface IntentRequest {
 
 /** Answer of `POST /intent`. */
 export interface IntentResponse {
+  /** ISO country when the destination differs from the device region. */
+  targetCountry?: string;
   intent: AgentIntent;
   candidates: CandidateSite[];
   /** Present when the request was searched first (`plan-search`). */
@@ -462,6 +480,7 @@ export interface ResultSource {
 
 /** Everything the agent needs about one site: `GET /sites/:apiHost/context`. */
 export interface SiteContext {
+  executionMethod?: IntentMethod;
   manifest: ApiManifest;
   /** Tool name → its endpoint's auth; tools without an API-doc match are absent. */
   toolAuth: Record<string, ToolAuth>;
